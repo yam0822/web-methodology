@@ -5,7 +5,7 @@ sometimes denial of service or RCE, depending on the parser and its configuratio
 
 ## Where it lives
 Any endpoint that accepts XML: SOAP services, SAML, RSS/XML import, document formats that are really XML
-(e.g. office/SVG), and APIs that will parse an `application/xml` body even when the UI sends JSON — try
+(e.g. office/SVG), and APIs that will parse an `application/xml` body even when the UI sends JSON, try
 switching the content type.
 
 ## Detect
@@ -17,11 +17,11 @@ Define a custom entity and see if it expands in the response:
 If `injected` comes back where `&x;` was, entities are being processed.
 
 ## Exploit
-- **Local file read** — point an entity at a file via the `file://` scheme and reflect it in a returned
+- **Local file read**: point an entity at a file via the `file://` scheme and reflect it in a returned
   field.
-- **Read source safely** — for files with XML-breaking characters, pull them through a base64 filter so
+- **Read source safely**: for files with XML-breaking characters, pull them through a base64 filter so
   they survive the parse.
-- **SSRF** — aim an entity at an internal URL or cloud metadata endpoint; the parser makes the request.
+- **SSRF**: aim an entity at an internal URL or cloud metadata endpoint; the parser makes the request.
 
 ## Blind / out-of-band
 When nothing is reflected, use **parameter entities** and an **external DTD** hosted on your server to
