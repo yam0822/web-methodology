@@ -17,17 +17,17 @@ An inbound hit (even just a DNS lookup) confirms SSRF, including blind cases whe
 shown.
 
 ## What to target
-- **Internal services** — `http://127.0.0.1:PORT/`, `http://localhost/`, and internal hostnames /
+- **Internal services**: `http://127.0.0.1:PORT/`, `http://localhost/`, and internal hostnames /
   RFC1918 ranges discovered during recon.
-- **Cloud metadata** — the instance metadata endpoint can expose credentials and config in many
+- **Cloud metadata**: the instance metadata endpoint can expose credentials and config in many
   environments. Reading it is a high-impact proof.
-- **Non-HTTP schemes** — where the fetcher allows them, `file://` reads local files, and `gopher://`
+- **Non-HTTP schemes**: where the fetcher allows them, `file://` reads local files, and `gopher://`
   can craft requests to other TCP services.
 
 ## Bypassing URL filters
 Allow-list/blocklist checks on the host are frequently weak:
 - Alternate IP encodings (decimal, octal, hex, IPv6-mapped) and `0.0.0.0`.
-- Redirects — give an allowed URL that 302s to an internal one.
+- Redirects, give an allowed URL that 302s to an internal one.
 - Credential or fragment tricks (`http://allowed@internal/`, `http://internal#.allowed/`).
 - DNS rebinding where the host is re-resolved between check and fetch.
 
