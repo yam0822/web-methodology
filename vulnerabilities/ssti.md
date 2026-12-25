@@ -19,7 +19,7 @@ The exact syntax that evaluates (and the errors produced) narrows the engine. A 
 - `{{7*7}}` -> 49 but `${7*7}` literal -> a Jinja/Twig-style engine.
 - `${7*7}` -> 49 -> a JSP/EL or Freemarker-style engine.
 - `#{7*7}` / `<%= 7*7 %>` point at other engines.
-Confirm the engine before reaching for payloads — they are engine-specific.
+Confirm the engine before reaching for payloads, they are engine-specific.
 
 ## Escalate
 Once the engine is known, walk its object model to reach built-ins, the filesystem, or OS command
@@ -29,8 +29,8 @@ before demonstrating command execution within scope.
 
 ## Not to be confused with XSS
 `{{7*7}}` evaluating to `49` on the **server** is SSTI. The same braces reflected and run in the
-**browser** is client-side template injection / XSS — check where the evaluation happens.
+**browser** is client-side template injection / XSS, check where the evaluation happens.
 
 ## Defense
-Never pass user input as part of the template itself — pass it as data to a pre-compiled template. Use
+Never pass user input as part of the template itself, pass it as data to a pre-compiled template. Use
 a logic-less or sandboxed engine, and validate/escape where dynamic templates are unavoidable.
