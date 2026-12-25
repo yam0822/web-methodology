@@ -11,13 +11,13 @@ Ask three questions of every upload:
 RCE needs all three to line up; the lesser bugs need fewer.
 
 ## Bypassing type checks
-- **Client-side only** — remove or edit the check in the request; it never reached the server.
-- **Extension allow/blocklist** — try alternate executable extensions for the stack, double extensions
+- **Client-side only**: remove or edit the check in the request; it never reached the server.
+- **Extension allow/blocklist**: try alternate executable extensions for the stack, double extensions
   (`shell.jpg.php`), case variation, trailing characters, or null-byte tricks on legacy stacks.
-- **Content-Type** — change the declared MIME type to an allowed one.
-- **Magic bytes** — prepend valid file-signature bytes so content sniffing passes while the extension
+- **Content-Type**: change the declared MIME type to an allowed one.
+- **Magic bytes**: prepend valid file-signature bytes so content sniffing passes while the extension
   stays executable.
-- **Polyglots** — a file valid as two types (e.g. an image that is also a valid script) to pass
+- **Polyglots**: a file valid as two types (e.g. an image that is also a valid script) to pass
   validators.
 
 ## Other impactful outcomes
