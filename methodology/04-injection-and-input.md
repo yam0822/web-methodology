@@ -7,13 +7,13 @@ fetcher), but the method of finding it does not.
 ## General method
 1. **Find the sinks.** From your map, list every place input is reflected, stored, queried, rendered,
    executed, parsed, or used to fetch a resource.
-2. **Send a safe probe** that would be meaningful only to that interpreter — a quote for SQL, a bracket
+2. **Send a safe probe** that would be meaningful only to that interpreter, a quote for SQL, a bracket
    for templates, an entity for XML, a tag for HTML.
 3. **Read the reaction.** An error, a changed response length, a timing difference, or a reflected
    transformation tells you the input reached the interpreter.
 4. **Confirm with a benign proof**, then assess real impact. Prove the class without causing damage.
 5. **Map input to context.** The same payload behaves differently in an HTML body, an attribute, a
-   JSON field, a header, or a SQL string — fix the context before escalating.
+   JSON field, a header, or a SQL string, fix the context before escalating.
 
 ## Detection signals by interpreter
 | Interpreter | Safe probe | What a positive looks like |
