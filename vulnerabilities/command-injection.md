@@ -17,12 +17,12 @@ Inject shell metacharacters after a value and watch for command output or a dela
 $(id)
 %0a id        # newline, where the value lands in a header or is URL-decoded
 ```
-Try each separator — which one works depends on how the command string is built and the OS.
+Try each separator, which one works depends on how the command string is built and the OS.
 
 ## Blind confirmation
 When output is not returned:
-- **Time-based** — `; sleep 5` (Unix) / `& ping -n 5 127.0.0.1` (Windows); measure the delay.
-- **Out-of-band** — make the server resolve or request a host you control
+- **Time-based**: `; sleep 5` (Unix) / `& ping -n 5 127.0.0.1` (Windows); measure the delay.
+- **Out-of-band**: make the server resolve or request a host you control
   (`; nslookup unique.yourdomain`), and watch your listener.
 
 ## Operators & cross-platform
@@ -37,6 +37,6 @@ When output is not returned:
 Keep proofs benign; demonstrate execution, don't damage the host.
 
 ## Defense
-Avoid invoking a shell — call programs with an argument array and no shell interpolation. If a shell is
+Avoid invoking a shell, call programs with an argument array and no shell interpolation. If a shell is
 unavoidable, strict allow-list the input, never pass raw user data as arguments, and run with least
 privilege.
