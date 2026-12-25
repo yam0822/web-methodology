@@ -11,7 +11,7 @@ logged in, riding on their cookies.
 and no unpredictable per-request token.
 
 **Test:**
-- Does the sensitive action require a CSRF token? Remove it, reuse another user's token, or empty it —
+- Does the sensitive action require a CSRF token? Remove it, reuse another user's token, or empty it , 
   if the action still succeeds, it is vulnerable.
 - Can a `GET` perform the state change? Then a simple link or image tag is enough.
 - Is `SameSite` set on the session cookie? `Lax`/`Strict` blocks many cross-site sends.
@@ -27,8 +27,8 @@ CORS *relaxes* the same-origin policy for reading responses. Misconfiguration le
 read authenticated data.
 
 **Test:** send requests with varied `Origin` headers and inspect the response:
-- `Access-Control-Allow-Origin` that **reflects any origin** you send — especially combined with
-  `Access-Control-Allow-Credentials: true` — is the critical case: a malicious site can read the
+- `Access-Control-Allow-Origin` that **reflects any origin** you send, especially combined with
+  `Access-Control-Allow-Credentials: true`, is the critical case: a malicious site can read the
   victim's authenticated responses.
 - A literal `*` wildcard cannot be combined with credentials by the browser, but is still worth noting
   for sensitive data.
