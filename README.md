@@ -1,10 +1,10 @@
-# Web Application Security — Methodology & Reference
+# Web Application Security, Methodology & Reference
 
 A practical, field-tested approach to testing the security of web applications, written as a working
 reference rather than a checklist to tick. It is organised two ways so you can navigate by *where you
 are in an engagement* or by *the bug you're chasing*.
 
-Everything here is vendor-neutral and tool-agnostic — the commands are examples, the thinking is the
+Everything here is vendor-neutral and tool-agnostic, the commands are examples, the thinking is the
 point.
 
 ## How to use this
@@ -12,14 +12,14 @@ point.
 Testing a web app is a loop, not a line: map the surface, pick a component, probe how it handles input
 and trust, then feed what you learn back into the map. These notes follow that loop.
 
-## Methodology — by phase
+## Methodology, by phase
 Work top to bottom on a new target; circle back as you learn more.
-- [1. Recon & Mapping](methodology/01-recon-and-mapping.md) — find the attack surface
-- [2. Authentication & Sessions](methodology/02-authentication-and-sessions.md) — who you are
-- [3. Access Control](methodology/03-access-control.md) — what you're allowed to do
-- [4. Injection & Input Handling](methodology/04-injection-and-input.md) — how input is trusted
+- [1. Recon & Mapping](methodology/01-recon-and-mapping.md), find the attack surface
+- [2. Authentication & Sessions](methodology/02-authentication-and-sessions.md), who you are
+- [3. Access Control](methodology/03-access-control.md), what you're allowed to do
+- [4. Injection & Input Handling](methodology/04-injection-and-input.md), how input is trusted
 
-## Vulnerabilities — by class
+## Vulnerabilities, by class
 Jump straight to a bug when you have a lead.
 - [Cross-Site Scripting (XSS)](vulnerabilities/xss.md)
 - [SQL Injection](vulnerabilities/sql-injection.md)
