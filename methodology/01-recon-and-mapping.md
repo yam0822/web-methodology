@@ -4,21 +4,21 @@ Goal: enumerate the full attack surface before testing anything. Most missed fin
 because the endpoint was never discovered.
 
 ## Passive recon
-- **DNS & subdomains** — certificate transparency logs, DNS brute-forcing, and search engines reveal
+- **DNS & subdomains**: certificate transparency logs, DNS brute-forcing, and search engines reveal
   hosts (`api.`, `dev.`, `staging.`, `admin.`). Staging/dev hosts are often weaker than production.
-- **Technology fingerprinting** — response headers (`Server`, `X-Powered-By`, `Set-Cookie` names),
+- **Technology fingerprinting**: response headers (`Server`, `X-Powered-By`, `Set-Cookie` names),
   cookie formats, error-page styling, favicon hashes, and framework-specific paths identify the stack.
-- **Public exposure** — code search, package manifests, and archived pages can leak endpoints, keys,
+- **Public exposure**: code search, package manifests, and archived pages can leak endpoints, keys,
   and internal hostnames.
 
 ## Active mapping
 - **Spider the app** both authenticated and unauthenticated; the delta shows role-gated functionality.
-- **Content discovery** — brute-force directories and files with a wordlist matched to the stack
+- **Content discovery**: brute-force directories and files with a wordlist matched to the stack
   (`.php`, `.aspx`, `.json`). Watch for backups (`.bak`, `~`, `.old`), VCS folders (`.git/`), and
   config files.
-- **Parameter discovery** — fuzz for hidden GET/POST parameters; apps often read params that no form
+- **Parameter discovery**: fuzz for hidden GET/POST parameters; apps often read params that no form
   exposes.
-- **JavaScript analysis** — modern apps describe their own API in the front-end bundle. Extract
+- **JavaScript analysis**: modern apps describe their own API in the front-end bundle. Extract
   endpoint paths, parameter names, feature flags, and role strings from JS. Source maps, when present,
   hand you the original source.
 
